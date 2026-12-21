@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning My Jaan ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Poppins,sans-serif;
+    background:#10051e;
+    color:white;
+    overflow:hidden;
+}
+
+.scene{
+    position:relative;
+    height:100vh;
+    width:100%;
+    overflow:hidden;
+    background:linear-gradient(
+    #100b29,#42265e,#bd668c,#ffbd91);
+    transition:background 5s;
+}
+
+.scene.day{
+    background:linear-gradient(
+    #56a9df,#a8d5ed,#f9b5b8,#ffdc9c);
+}
+
+/* STARS */
+
+.stars{
+    position:absolute;
+    inset:0;
+    background-image:
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(#ffd8e8 1px,transparent 1px);
+    background-size:70px 70px,110px 110px;
+    animation:twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.3}
+    to{opacity:1}
+}
+
+/* SUN */
+
+.sun{
+    position:absolute;
+    width:125px;
+    height:125px;
+    border-radius:50%;
+    background:radial-gradient(circle,#fffbd0,#ffae48);
+    box-shadow:0 0 80px 30px #ffb35c;
+    left:50%;
+    bottom:-150px;
+    transform:translateX(-50%);
+    transition:bottom 6s;
+}
+
+.day .sun{
+    bottom:43%;
+}
+
+/* CLOUDS */
+
+.cloud{
+    position:absolute;
+    font-size:65px;
+    animation:moveCloud 25s linear infinite;
+}
+
+.cloud1{top:13%;left:-120px}
+.cloud2{top:26%;left:-180px;animation-delay:8s}
+.cloud3{top:8%;left:-200px;animation-delay:14s}
+
+@keyframes moveCloud{
+    to{transform:translateX(120vw)}
+}
+
+/* BIRDS */
+
+.bird{
+    position:absolute;
+    top:25%;
+    left:-70px;
+    font-size:28px;
+    animation:fly 12s linear infinite;
+}
+
+@keyframes fly{
+    to{left:110%;transform:translateY(-35px)}
+}
+
+/* MAIN TEXT */
+
+.main{
+    position:absolute;
+    top:17%;
+    width:100%;
+    text-align:center;
+    padding:20px;
+    z-index:5;
+}
+
+.main h1{
+    font-family:'Great Vibes',cursive;
+    font-size:55px;
+    color:white;
+    text-shadow:0 0 20px #ff8fc7;
+}
+
+.main h2{
+    font-size:25px;
+    margin-top:10px;
+    color:#fff2f7;
+}
+
+.main p{
+    margin-top:20px;
+    font-size:13px;
+    line-height:2;
+}
+
+button{
+    padding:14px 25px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(45deg,#ff368b,#ff9bc9);
+    color:white;
+    font-weight:bold;
+    font-size:14px;
+    box-shadow:0 0 25px #ff65ae;
+    margin-top:25px;
+}
+
+/* GARDEN */
+
+.garden{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:23%;
+    background:linear-gradient(#347c48,#123b28);
+    border-radius:50% 50% 0 0;
+}
+
+.flowers{
+    position:absolute;
+    bottom:15%;
+    width:100%;
+    display:flex;
+    justify-content:space-around;
+    font-size:35px;
+}
+
+.flowers span{
+    animation:bloom 3s infinite alternate;
+}
+
+@keyframes bloom{
+    from{transform:scale(.8) rotate(-10deg)}
+    to{transform:scale(1.2) rotate(10deg)}
+}
+
+/* HEART */
+
+.heartBox{
+    display:none;
+    position:absolute;
+    top:23%;
+    width:100%;
+    text-align:center;
+    z-index:8;
+}
+
+.bigHeart{
+    font-size:110px;
+    animation:beat 1s infinite;
+    filter:drop-shadow(0 0 25px pink);
+}
+
+@keyframes beat{
+    50%{transform:scale(1.25)}
+}
+
+/* PETALS */
+
+.petal{
+    position:absolute;
+    top:-40px;
+    z-index:10;
+    pointer-events:none;
+    animation:fall 8s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(700deg);
+        opacity:0;
+    }
+}
+
+/* LETTER */
+
+.letter{
+    display:none;
+    position:absolute;
+    inset:0;
+    background:#16091ad9;
+    z-index:20;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.paper{
+    width:100%;
+    max-width:420px;
+    padding:28px 20px;
+    background:linear-gradient(135deg,#fff0f6,#ffd7e9);
+    color:#a52e69;
+    text-align:center;
+    border-radius:22px;
+    box-shadow:0 0 40px pink;
+    animation:open .8s;
+}
+
+@keyframes open{
+    from{transform:scale(.5);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+.paper h2{
+    font-family:'Great Vibes',cursive;
+    font-size:39px;
+    margin-bottom:15px;
+}
+
+.poetry{
+    font-size:13px;
+    line-height:2;
+    white-space:pre-line;
+}
+
+/* FINAL SCREEN */
+
+.final{
+    display:none;
+    position:absolute;
+    inset:0;
+    z-index:30;
+    background:radial-gradient(circle,#fca5d0,#9f286d,#210c36);
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.finalHeart{
+    font-size:105px;
+    animation:beat 1s infinite;
+    filter:drop-shadow(0 0 35px white);
+}
+
+.final h1{
+    font-family:'Great Vibes',cursive;
+    font-size:53px;
+    margin:20px 0;
+    text-shadow:0 0 25px white;
+}
+
+.final h2{
+    font-size:23px;
+    line-height:1.8;
+}
+
+.final p{
+    margin-top:20px;
+    line-height:2;
+    font-size:13px;
+}
+
+@media(max-width:400px){
+    .main h1{font-size:43px}
+    .main h2{font-size:20px}
+    .final h1{font-size:43px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene" id="scene">
+
+<div class="stars"></div>
+
+<div class="sun"></div>
+
+<div class="cloud cloud1">☁️</div>
+<div class="cloud cloud2">☁️</div>
+<div class="cloud cloud3">☁️</div>
+
+<div class="bird">🕊️</div>
+
+<!-- OPENING -->
+
+<div class="main" id="main">
+
+<h1>Good Morning</h1>
+<h2>My Jaan ❤️</h2>
+
+<p>
+A beautiful sunrise is waiting for you...<br>
+And a little surprise made with lots of love. 🌹
+</p>
+
+<button onclick="start()">OPEN YOUR SURPRISE 💗</button>
+
+</div>
+
+<!-- GARDEN -->
+
+<div class="garden"></div>
+
+<div class="flowers">
+<span>🌷</span>
+<span>🌹</span>
+<span>🌻</span>
+<span>🌸</span>
+<span>🌺</span>
+</div>
+
+<!-- HEART -->
+
+<div class="heartBox" id="heartBox">
+
+<div class="bigHeart">💗</div>
+
+<h2 style="font-family:'Great Vibes';font-size:38px">
+Made With Love
+</h2>
+
+<p style="margin-top:10px">
+A little happiness, just for you. 🫂
+</p>
+
+<button onclick="showLetter()">
+OPEN MY LETTER 💌
+</button>
+
+</div>
+
+<!-- LETTER -->
+
+<div class="letter" id="letter">
+
+<div class="paper">
+
+<h2>My Beautiful Jaan ❤️</h2>
+
+<div class="poetry" id="poetry"></div>
+
+<button onclick="finalPage()">
+ONE LAST SURPRISE 💋
+</button>
+
+</div>
+</div>
+
+<!-- FINAL -->
+
+<div class="final" id="final">
+
+<div style="font-size:25px">✨ 🌹 ✨</div>
+
+<div class="finalHeart">💗</div>
+
+<h1>My Love...</h1>
+
+<h2>LOVE YOU TOO BABY 😘💋</h2>
+
+<p>
+You are my favourite thought,<br>
+my sweetest smile,<br>
+and a beautiful part of every morning. ❤️
+</p>
+
+<div style="font-size:35px;margin-top:25px">
+🌹 💕 🫂 💕 🌹
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const scene=document.getElementById("scene");
+
+function start(){
+
+scene.classList.add("day");
+
+document.getElementById("main").style.display="none";
+
+document.getElementById("heartBox").style.display="block";
+
+petals();
+
+}
+
+/* ROSE PETALS */
+
+let petalTimer;
+
+function petals(){
+
+if(petalTimer)return;
+
+petalTimer=setInterval(()=>{
+
+let p=document.createElement("div");
+
+p.className="petal";
+
+p.innerHTML=["🌹","🌸","💗","🌺"][
+Math.floor(Math.random()*4)
+];
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.fontSize=(18+Math.random()*20)+"px";
+
+scene.appendChild(p);
+
+setTimeout(()=>p.remove(),8000);
+
+},450);
+
+}
+
+/* LETTER */
+
+function showLetter(){
+
+document.getElementById("heartBox").style.display="none";
+
+document.getElementById("letter").style.display="flex";
+
+typing();
+
+}
+
+const message=`Good Morning My Jaan! ❤️
+
+Subah ki pehli kiran tumhare naam,
+Meri har khushi ka ehsaas tumhare naam.
+
+Teri muskurahat se roshan meri duniya,
+Meri har ek khoobsurat dua tumhare naam. 🌹
+
+Door ho ya paas, tum khaas rahoge,
+Mere har din ki ek pyari si wajah rahoge.
+
+Bas yunhi haste rehna meri jaan,
+Tumhari khushi hi meri sabse pyari pehchaan. 🫂
+
+I hope tumhara aaj ka din bahut khoobsurat ho.
+Take care, keep smiling and stay happy! ❤️`;
+
+let i=0;
+
+function typing(){
+
+const el=document.getElementById("poetry");
+
+el.innerHTML="";
+
+i=0;
+
+function write(){
+
+if(i<message.length){
+
+el.innerHTML+=message[i]==="\n"?"<br>":message[i];
+
+i++;
+
+setTimeout(write,35);
+
+}
+
+}
+
+write();
+
+}
+
+/* FINAL */
+
+function finalPage(){
+
+document.getElementById("letter").style.display="none";
+
+document.getElementById("final").style.display="flex";
+
+}
+
+</script>
+
+</body>
+</html>
